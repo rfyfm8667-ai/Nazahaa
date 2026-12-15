@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نزاهة | الثانوية الخامسة - اليوم العالمي لمكافحة الفساد (النزاهة)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #165225;
+      --green-mid: #286e39;
+      --green-soft: #4e8c5b;
+      --green-light-bg: #eef4ec;
+      --gold-dark: #8c6d23;
+      --gold-mid: #b3923e;
+      --gold-light: #e7dec4;
+      --cream-bg: #f6f8f4;
+      --card-bg: #f8faf6;
+      --border-soft: #c7d1c3;
+      --text-main: #1b281e;
+      --text-muted: #4b5d50;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #e6ebe3;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* حاوية التطبيق المتجاوبة */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--cream-bg);
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* زخرفة الخلفية الهندسية الخفيفة */
+    .bg-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23165225' stroke-width='2'%3E%3Ccircle cx='60' cy='60' r='45'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3Cpath d='M60 5 L72 48 L115 60 L72 72 L60 115 L48 72 L5 60 L48 48 Z'/%3E%3Cpath d='M21 21 L60 42 L99 21 L78 60 L99 99 L60 78 L21 99 L42 60 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 150px 150px;
+      z-index: 0;
+    }
+
+    /* العلامة المائية للنخلة في المنتصف */
+    .palm-watermark {
+      position: absolute;
+      top: 34%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 280px;
+      height: 280px;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* الشريط العلوي */
+    .top-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      background: rgba(248, 250, 246, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(199, 209, 195, 0.5);
+    }
+
+    .brand-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .school-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.1;
+    }
+
+    .brand-titles p {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-left-stats {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .stat-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 4px 11px;
+      min-width: 58px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .stat-pill .num {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.15;
+    }
+
+    .stat-pill .lbl {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sound-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--green-dark);
+      transition: transform 0.15s ease, background-color 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .sound-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sound-btn.muted {
+      color: #8b968e;
+      background: #f1f3f0;
+    }
+
+    /* شريط الأسماء المتحرك */
+    .ticker-wrap {
+      position: relative;
+      z-index: 2;
+      background: #eef3ec;
+      border-top: 1px solid #d5dfd1;
+      border-bottom: 1px solid #d5dfd1;
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      padding-right: 100%;
+      animation: tickerScroll 24s linear infinite;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      position: relative;
+      z-index: 2;
+      padding: 16px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .school-header {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .school-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .school-header .leaders {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .hero-section {
+      text-align: center;
+      margin: 4px 0 16px;
+    }
+
+    .hero-nazaha {
+      font-size: 3.1rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 10px rgba(22, 82, 37, 0.08);
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-top: 4px;
+    }
+
+    .hero-tagline {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    /* الدائرتان التفاعليتان */
+    .portals-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .portal-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .portal-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .portal-item:active {
+      transform: scale(0.97);
+    }
+
+    .wreath-circle {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .wreath-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: slowSpin 45s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .inner-disc {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #f2f4ee);
+      border: 2px solid #dcd7c8;
+      box-shadow: 0 6px 16px rgba(22, 82, 37, 0.1), inset 0 2px 6px rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .portal-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .pill-action-btn {
+      background: #f5f5ef;
+      border: 1.5px solid #a9b39f;
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      transition: all 0.2s ease;
+    }
+
+    .portal-item:hover .pill-action-btn {
+      background: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    .duration-note {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 12px 0 14px;
+      text-align: center;
+    }
+
+    /* بطاقة أسرة نزيهة */
+    .family-card {
+      width: 100%;
+      background: linear-gradient(135deg, #f3f7f2 0%, #eaf1e8 100%);
+      border: 1.5px solid #c3d1c0;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(22, 82, 37, 0.04);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .family-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 14px rgba(22, 82, 37, 0.08);
+    }
+
+    .family-right {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .family-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--green-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(78, 140, 91, 0.25);
+    }
+
+    .family-text h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .family-text p {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .family-start-btn {
+      background: #e5ece3;
+      border: 1.2px solid #9eb19b;
+      color: var(--green-dark);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* بطاقة الآية الكريمة وعداد الحارسات */
+    .verse-card {
+      width: 100%;
+      background: #f9faf7;
+      border: 1.5px solid #c9d1c4;
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    }
+
+    .quran-ayah {
+      font-family: 'Amiri', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #18231a;
+      line-height: 1.6;
+    }
+
+    .ornament {
+      color: var(--green-mid);
+      font-size: 1.1rem;
+      margin: 0 3px;
+    }
+
+    .guardian-count-line {
+      margin-top: 6px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .guardian-count-line .big-num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--green-dark);
+    }
+
+    /* الأزرار السفلية */
+    .bottom-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .outline-btn {
+      background: #ffffff;
+      border: 1.8px solid var(--green-dark);
+      color: var(--green-dark);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 12px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(22, 82, 37, 0.06);
+    }
+
+    .outline-btn:hover {
+      background: var(--green-dark);
+      color: #ffffff;
+    }
+
+    .outline-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= النوافذ التفاعلية (MODALS) ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 32, 20, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 410px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fbfcf9;
+      border: 2px solid #c3d1bf;
+      border-radius: 24px;
+      padding: 20px 18px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e1e8de;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .close-modal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #cdd7ca;
+      background: #f1f5ef;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #c5d1c1;
+      border-radius: 12px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--green-dark);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--green-dark);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 14px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: #103e1b;
+    }
+
+    .gold-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #b3923e, #8c6d23);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 14px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--green-light-bg);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .scenario-card {
+      background: #f2f6f0;
+      border: 1px solid #d2ded0;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background: #ffffff;
+      border: 1.5px solid #c7d3c4;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--green-dark);
+      background: #f2f8f1;
+    }
+
+    .choice-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    /* بطاقة الوسام والشهادة */
+    .certificate-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f7f1 100%);
+      border: 3px double var(--gold-mid);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .certificate-box h4 {
+      color: var(--gold-dark);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .certificate-box .cert-name {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin: 8px 0;
+    }
+
+    .certificate-box p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pledge-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f4f7f2;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pledge-item input {
+      margin-top: 4px;
+      accent-color: var(--green-dark);
+      width: 17px;
+      height: 17px;
+    }
+
+    /* حائط المشاركات */
+    .wall-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .wall-card {
+      background: #ffffff;
+      border: 1px solid #d5dfd2;
+      border-right: 4px solid var(--green-dark);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .wall-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .wall-author {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .wall-role {
+      font-size: 0.7rem;
+      background: #eef4ec;
+      color: var(--green-mid);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .wall-msg {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* إشعار التوست */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--green-dark);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- زخرفة الخلفية والعلامة المائية للنخلة -->
+  <div class="bg-pattern"></div>
+  <svg class="palm-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M96 180 L94 95 L106 95 L104 180 Z" fill="#165225"/>
+    <path d="M100 95 C75 65, 35 65, 18 82 C42 78, 72 82, 96 100 Z" fill="#165225"/>
+    <path d="M100 95 C125 65, 165 65, 182 82 C158 78, 128 82, 104 100 Z" fill="#165225"/>
+    <path d="M100 92 C68 50, 32 42, 12 52 C40 54, 70 68, 97 96 Z" fill="#165225"/>
+    <path d="M100 92 C132 50, 168 42, 188 52 C160 54, 130 68, 103 96 Z" fill="#165225"/>
+    <path d="M100 90 C80 42, 60 22, 42 18 C65 32, 85 56, 99 92 Z" fill="#165225"/>
+    <path d="M100 90 C120 42, 140 22, 158 18 C135 32, 115 56, 101 92 Z" fill="#165225"/>
+    <path d="M100 88 C95 45, 97 20, 100 8 C103 20, 105 45, 100 88 Z" fill="#165225"/>
+  </svg>
+
+  <!-- الشريط العلوي -->
+  <header class="top-header">
+    <div class="brand-right">
+      <div class="school-badge" title="شعار اليوم العالمي لمكافحة الفساد (النزاهة)">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#165225" stroke-width="2.5" fill="#f3f8f2"/>
+          <path d="M32 14V48M20 24H44M20 24L15 35H25L20 24ZM44 24L39 35H49L44 24Z" stroke="#165225" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 48H40" stroke="#8c6d23" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <h1>نزاهة</h1>
+        <p>الثانوية الخامسة</p>
+      </div>
+    </div>
+
+    <div class="header-left-stats">
+      <div class="stat-pill">
+        <span class="num" id="guardiansCountTop">78</span>
+        <span class="lbl">حارسات</span>
+      </div>
+      <div class="stat-pill">
+        <span class="num" id="entriesCountTop">32</span>
+        <span class="lbl">مشاركة</span>
+      </div>
+      <button class="sound-btn" id="soundToggle" title="تشغيل / كتم المؤثرات الصوتية" aria-label="الصوت">
+        <svg id="soundIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundIconOff" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- شريط الأسماء المتحرك (مقتصر على الأسماء الأصلية فقط) -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="namesTicker">
+      • رفيف • آمنة • شادن • الجوهرة • فجر • شوق • ريانه • مي • ألماس • ريماس • أصايل • غلا •
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main-content">
+    <div class="school-header">
+      <h2>الثانوية الخامسة</h2>
+      <div class="leaders">قائدة المدرسة: غادة العضيدي &nbsp;•&nbsp; القائدة الكشفية: منال الزهراني</div>
+    </div>
+
+    <div class="hero-section">
+      <div class="hero-nazaha">نزاهة</div>
+      <div class="hero-subtitle">اليوم العالمي لمكافحة الفساد (النزاهة)</div>
+      <div class="hero-tagline">رحلة تفاعلية + مسابقة نزاهة الوزارية</div>
+    </div>
+
+    <!-- الدائرتان التفاعليتان -->
+    <div class="portals-row">
+      <!-- الدائرة اليمنى: رحلة حارسة النزاهة -->
+      <div class="portal-item" onclick="openJourneyModal()">
+        <div class="wreath-circle">
+          <svg class="wreath-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="80" r="68" stroke="#a6976c" stroke-width="2.2" stroke-dasharray="2 5.5" stroke-linecap="round"/>
+            <g fill="#2e6f3e">
+              <path d="M80 4 C76 9 72 11 72 11 L78 11 L78 16 L82 16 L82 11 L88 11 C88 11 84 9 80 4 Z"/>
+              <path d="M80 156 C76 151 72 149 72 149 L78 149 L78 144 L82 144 L82 149 L88 149 C88 149 84 151 80 156 Z"/>
+              <path d="M4 80 C9 76 11 72 11 72 L11 78 L16 78 L16 82 L11 82 L11 88 C11 88 9 84 4 80 Z"/>
+              <path d="M156 80 C151 76 149 72 149 72 L149 78 L144 78 L144 82 L149 82 L149 88 C149 88 151 84 156 80 Z"/>
+              <circle cx="32" cy="32" r="3.5" fill="#4e8c5b"/>
+              <circle cx="128" cy="32" r="3.5" fill="#4e8c5b"/>
+              <circle cx="32" cy="128" r="3.5" fill="#4e8c5b"/>
+              <circle cx="128" cy="128" r="3.5" fill="#4e8c5b"/>
+            </g>
+          </svg>
+          <div class="inner-disc">
+            <!-- درع النزاهة والتاج والنخلة -->
+            <svg width="78" height="78" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 74 C16 62 15 42 25 28" stroke="#b3923e" stroke-width="3" stroke-linecap="round"/>
+              <path d="M74 74 C84 62 85 42 75 28" stroke="#b3923e" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="20" cy="58" rx="5" ry="2.5" transform="rotate(-35 20 58)" fill="#c9a84e"/>
+              <ellipse cx="19" cy="45" rx="5" ry="2.5" transform="rotate(-15 19 45)" fill="#c9a84e"/>
+              <ellipse cx="22" cy="33" rx="5" ry="2.5" transform="rotate(15 22 33)" fill="#c9a84e"/>
+              <ellipse cx="80" cy="58" rx="5" ry="2.5" transform="rotate(35 80 58)" fill="#c9a84e"/>
+              <ellipse cx="81" cy="45" rx="5" ry="2.5" transform="rotate(15 81 45)" fill="#c9a84e"/>
+              <ellipse cx="78" cy="33" rx="5" ry="2.5" transform="rotate(-15 78 33)" fill="#c9a84e"/>
+              <path d="M40 22 L43 15 L50 20 L57 15 L60 22 Z" fill="#d4af37" stroke="#8c6d23" stroke-width="1.2"/>
+              <path d="M32 26 H68 V52 C68 68 50 78 50 78 C50 78 32 68 32 52 V26 Z" fill="#f7f9f4" stroke="#b3923e" stroke-width="3"/>
+              <path d="M48.5 64 L49 44 H51 L51.5 64 Z" fill="#165225"/>
+              <path d="M50 44 C42 36 35 37 33 41 C39 40 45 41 49 45 Z" fill="#286e39"/>
+              <path d="M50 44 C58 36 65 37 67 41 C61 40 55 41 51 45 Z" fill="#286e39"/>
+              <path d="M50 43 C43 32 37 31 35 34 C41 35 46 38 49.5 44 Z" fill="#165225"/>
+              <path d="M50 43 C57 32 63 31 65 34 C59 35 54 38 50.5 44 Z" fill="#165225"/>
+              <path d="M50 42 C48 33 49 29 50 27 C51 29 52 33 50 42 Z" fill="#165225"/>
+            </svg>
+          </div>
+        </div>
+        <div class="portal-title">رحلة حارسة النزاهة</div>
+        <button class="pill-action-btn" type="button">ابدئي</button>
+      </div>
+
+      <!-- الدائرة اليسرى: مسابقة نزاهة -->
+      <div class="portal-item" onclick="openQuizModal()">
+        <div class="wreath-circle">
+          <svg class="wreath-svg" style="animation-direction: reverse;" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="80" r="68" stroke="#a6976c" stroke-width="2.2" stroke-dasharray="2 5.5" stroke-linecap="round"/>
+            <g fill="#2e6f3e">
+              <path d="M80 4 C76 9 72 11 72 11 L78 11 L78 16 L82 16 L82 11 L88 11 C88 11 84 9 80 4 Z"/>
+              <path d="M80 156 C76 151 72 149 72 149 L78 149 L78 144 L82 144 L82 149 L88 149 C88 149 84 151 80 156 Z"/>
+              <path d="M4 80 C9 76 11 72 11 72 L11 78 L16 78 L16 82 L11 82 L11 88 C11 88 9 84 4 80 Z"/>
+              <path d="M156 80 C151 76 149 72 149 72 L149 78 L144 78 L144 82 L149 82 L149 88 C149 88 151 84 156 80 Z"/>
+              <circle cx="32" cy="32" r="3.5" fill="#4e8c5b"/>
+              <circle cx="128" cy="32" r="3.5" fill="#4e8c5b"/>
+              <circle cx="32" cy="128" r="3.5" fill="#4e8c5b"/>
+              <circle cx="128" cy="128" r="3.5" fill="#4e8c5b"/>
+            </g>
+          </svg>
+          <div class="inner-disc">
+            <!-- كأس المسابقة الذهبي -->
+            <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="trophyGrad" x1="25" y1="20" x2="75" y2="75" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f2d680"/>
+                  <stop offset="50%" stop-color="#c69c3a"/>
+                  <stop offset="100%" stop-color="#8c681c"/>
+                </linearGradient>
+              </defs>
+              <path d="M33 30 H22 C19 30 18 35 20 42 C22 48 28 52 35 52" stroke="#b3892d" stroke-width="4" stroke-linecap="round"/>
+              <path d="M67 30 H78 C81 30 82 35 80 42 C78 48 72 52 65 52" stroke="#b3892d" stroke-width="4" stroke-linecap="round"/>
+              <path d="M32 22 H68 V42 C68 55 58 62 50 62 C42 62 32 55 32 42 V22 Z" fill="url(#trophyGrad)" stroke="#7a5914" stroke-width="2"/>
+              <polygon points="50,31 53,38 60,38 54,43 56,50 50,46 44,50 46,43 40,38 47,38" fill="#fff7d6" stroke="#8c681c" stroke-width="1"/>
+              <rect x="46" y="62" width="8" height="12" fill="#b3892d"/>
+              <path d="M36 74 H64 L67 81 H33 L36 74 Z" fill="#8c681c"/>
+              <rect x="31" y="81" width="38" height="5" rx="2" fill="#63480e"/>
+            </svg>
+          </div>
+        </div>
+        <div class="portal-title">مسابقة نزاهة</div>
+        <button class="pill-action-btn" type="button">شاركي</button>
+      </div>
+    </div>
+
+    <div class="duration-note">المسابقة مستمرة طوال أسبوع النزاهة</div>
+
+    <!-- بطاقة أسرة نزيهة -->
+    <div class="family-card" onclick="openFamilyModal()">
+      <div class="family-right">
+        <div class="family-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="7" r="3"></circle>
+            <circle cx="17" cy="8" r="2.5"></circle>
+            <path d="M3 19v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"></path>
+            <path d="M15 19v-1a4 4 0 0 1 4-4h1a3 3 0 0 1 3 3v2"></path>
+          </svg>
+        </div>
+        <div class="family-text">
+          <h3>أسرة نزيهة</h3>
+          <p>رحلة قصيرة لأولياء الأمور وميثاق الأسرة</p>
+        </div>
+      </div>
+      <button class="family-start-btn" type="button">ابدأ</button>
+    </div>
+
+    <!-- بطاقة الآية الكريمة وعدد الحارسات -->
+    <div class="verse-card">
+      <div class="quran-ayah">
+        <span class="ornament">﴿</span>إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا<span class="ornament">﴾</span>
+      </div>
+      <div class="guardian-count-line">
+        <span class="big-num" id="guardiansCountMain">78</span>
+        <span>حارسة نزاهة من مدرستنا</span>
+      </div>
+    </div>
+
+    <!-- الأزرار السفلية -->
+    <div class="bottom-buttons">
+      <button class="outline-btn" type="button" onclick="openWallModal()">حائط المشاركات</button>
+      <button class="outline-btn" type="button" onclick="shareInitiative()">شاركي الرابط</button>
+    </div>
+  </main>
+</div>
+
+<!-- ================= نافذة 1: رحلة حارسة النزاهة ================= -->
+<div class="modal-overlay" id="journeyModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>رحلة حارسة النزاهة</h3>
+      <button class="close-modal" onclick="closeModal('journeyModal')">✕</button>
+    </div>
+    <div id="journeyBody"></div>
+  </div>
+</div>
+
+<!-- ================= نافذة 2: مسابقة نزاهة الوزارية ================= -->
+<div class="modal-overlay" id="quizModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>مسابقة نزاهة الوزارية</h3>
+      <button class="close-modal" onclick="closeModal('quizModal')">✕</button>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- ================= نافذة 3: أسرة نزيهة وميثاق الأسرة ================= -->
+<div class="modal-overlay" id="familyModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>أسرة نزيهة وميثاق الأسرة</h3>
+      <button class="close-modal" onclick="closeModal('familyModal')">✕</button>
+    </div>
+    <div id="familyBody"></div>
+  </div>
+</div>
+
+<!-- ================= نافذة 4: حائط المشاركات ================= -->
+<div class="modal-overlay" id="wallModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>حائط مشاركات النزاهة</h3>
+      <button class="close-modal" onclick="closeModal('wallModal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label>اسم الطالبة أو ولي الأمر</label>
+      <input type="text" id="wallNameInput" class="text-input" placeholder="اكتبي اسمكِ هنا..." />
+    </div>
+    <div class="form-group">
+      <label>الصفة</label>
+      <select id="wallRoleInput" class="select-input">
+        <option value="حارسة نزاهة">طالبة - حارسة نزاهة</option>
+        <option value="ولي أمر">ولي أمر</option>
+        <option value="معلمة / إدارية">معلمة / إدارية</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>كلمة أو عهد في النزاهة والأمانة</label>
+      <textarea id="wallMsgInput" class="textarea-input" rows="2" placeholder="اكتبي عبارتكِ لتنير حائط الثانوية الخامسة..."></textarea>
+    </div>
+    <button class="primary-btn" onclick="submitWallPost()">نشر المشاركة في الحائط</button>
+    <div class="wall-list" id="wallListContainer"></div>
+  </div>
+</div>
+
+<!-- إشعار التوست -->
+<div class="toast" id="toastMsg"></div>
+
+<script>
+  // ================= الأسماء الـ 12 المعتمدة من الصورة فقط =================
+  const baseNames = [
+    "رفيف", "آمنة", "شادن", "الجوهرة", "فجر", "شوق", "ريانه", "مي", "ألماس", "ريماس", "أصايل", "غلا"
+  ];
+
+  // تصفية أي أسماء قديمة مخزنة لضمان عدم ظهور (لمى، وتين، جوري، سارة، نوره)
+  const excludedNames = ["لمى", "وتين", "جوري", "سارة", "ساره", "نوره", "نورة"];
+
+  const defaultWallPosts = [
+    { name: "رفيف الحربي", role: "حارسة نزاهة", msg: "النزاهة ليست شعاراً نرفعه، بل أمانة نعيشها في دراستنا وتعاملنا اليومي." },
+    { name: "الجوهرة العتيبي", role: "حارسة نزاهة", msg: "فخورة بكوني إحدى حارسات النزاهة في الثانوية الخامسة، معاً نحو بيئة مدرسية نزيهة." },
+    { name: "والدة الطالبة شادن", role: "ولي أمر", msg: "مبادرة رائعة تعزز قيمة الأمانة والصدق في نفوس بناتنا، شكراً لإدارة المدرسة." },
+    { name: "أصايل الزهراني", role: "حارسة نزاهة", msg: "المحافظة على ممتلكات المدرسة والاجتهاد الذاتي دون غش هو أسمى صور النزاهة." }
+  ];
+
+  let appState;
+  try {
+    const saved = JSON.parse(localStorage.getItem('nazaha_5th_v3'));
+    appState = saved || {
+      guardiansCount: 78,
+      entriesCount: 32,
+      names: [...baseNames],
+      wallPosts: defaultWallPosts
+    };
+    appState.names = appState.names.filter(n => !excludedNames.includes(n.trim()));
+    if (appState.names.length === 0) appState.names = [...baseNames];
+  } catch (e) {
+    appState = {
+      guardiansCount: 78,
+      entriesCount: 32,
+      names: [...baseNames],
+      wallPosts: defaultWallPosts
+    };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem('nazaha_5th_v3', JSON.stringify(appState));
+    } catch (e) {}
+    renderCountersAndTicker();
+  }
+
+  function renderCountersAndTicker() {
+    document.getElementById('guardiansCountTop').textContent = appState.guardiansCount;
+    document.getElementById('guardiansCountMain').textContent = appState.guardiansCount;
+    document.getElementById('entriesCountTop').textContent = appState.entriesCount;
+    document.getElementById('namesTicker').textContent = '• ' + appState.names.join(' • ') + ' •';
+  }
+
+  renderCountersAndTicker();
+
+  // ================= المؤثرات الصوتية =================
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(freq, type = 'sine', duration = 0.14) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  document.getElementById('soundToggle').addEventListener('click', function () {
+    soundEnabled = !soundEnabled;
+    this.classList.toggle('muted', !soundEnabled);
+    document.getElementById('soundIconOn').style.display = soundEnabled ? 'block' : 'none';
+    document.getElementById('soundIconOff').style.display = soundEnabled ? 'none' : 'block';
+    if (soundEnabled) playTone(580, 'triangle', 0.15);
+    showToast(soundEnabled ? 'تم تفعيل المؤثرات الصوتية' : 'تم كتم الصوت');
+  });
+
+  // ================= إدارة النوافذ والتنبيهات =================
+  function openModal(id) {
+    playTone(520, 'sine', 0.12);
+    document.getElementById(id).classList.add('active');
+  }
+
+  function closeModal(id) {
+    playTone(380, 'sine', 0.1);
+    document.getElementById(id).classList.remove('active');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toastMsg');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ================= 1. رحلة حارسة النزاهة =================
+  const journeyScenarios = [
+    {
+      step: "المحطة الأولى: الأمانة الدراسية",
+      question: "أثناء الاختبار الدوري، طلبت منكِ زميلتكِ المقربة مساعدتها في إجابة سؤال صعب. ما التصرف الذي يعكس قيم حارسة النزاهة؟",
+      options: [
+        { text: "أعتذر بلطف وأوضح لها أن الاعتماد على النفس هو أساس النجاح الحقيقي.", correct: true },
+        { text: "أعطيها الإجابة سراً حتى لا تغضب مني.", correct: false },
+        { text: "أترك ورقتي مكشوفة لتنقل دون أن أتكلم.", correct: false }
+      ]
+    },
+    {
+      step: "المحطة الثانية: المحافظة على المال العام",
+      question: "لاحظتِ ترك أجهزة التكييف والإضاءة تعمل في الفصل بعد انتهاء اليوم الدراسي. ماذا تفعلين؟",
+      options: [
+        { text: "أغادر الفصل فوراً فهذا ليس من مسؤوليتي.", correct: false },
+        { text: "أبادر بإطفائها حفاظاً على ممتلكات المدرسة وموارد الوطن.", correct: true },
+        { text: "أنتظر حتى يأتي عامل الصيانة في اليوم التالي.", correct: false }
+      ]
+    },
+    {
+      step: "المحطة الثالثة: العدل والشفافية",
+      question: "تم تكليفكِ بتوزيع المهام في مشروع جماعي، كيف تضمنين العدالة بين زميلاتكِ؟",
+      options: [
+        { text: "أمنح صديقاتي المهام السهلة وأترك الصعبة للبقية.", correct: false },
+        { text: "أوزع المهام بوضوح وعدل حسب قدرات كل طالبة وأوثق جهد الجميع.", correct: true },
+        { text: "أكتب أسماء طالبات لم يشاركن في العمل مجاملةً لهن.", correct: false }
+      ]
+    }
+  ];
+
+  let jStudentName = "";
+  let jIndex = 0;
+
+  function openJourneyModal() {
+    jIndex = 0;
+    const body = document.getElementById('journeyBody');
+    body.innerHTML = `
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
+        أهلاً بكِ في <strong>رحلة حارسة النزاهة</strong> بالثانوية الخامسة. اجتازي 3 مواقف حياتية لتنالي لقب ووسام حارسة النزاهة ويُضاف اسمكِ في لوحة الشرف!
+      </p>
+      <div class="form-group">
+        <label>اكتبي اسمكِ للبدء:</label>
+        <input type="text" id="guardianNameInput" class="text-input" placeholder="مثال: رفيف القحطاني" />
+      </div>
+      <button class="primary-btn" onclick="startJourneySteps()">انطلقي في الرحلة</button>
+    `;
+    openModal('journeyModal');
+  }
+
+  function startJourneySteps() {
+    const val = document.getElementById('guardianNameInput').value.trim();
+    if (!val) {
+      showToast('يرجى كتابة اسمكِ أولاً');
+      return;
+    }
+    jStudentName = val;
+    playTone(620, 'triangle', 0.15);
+    renderJourneyStep();
+  }
+
+  function renderJourneyStep() {
+    const body = document.getElementById('journeyBody');
+    if (jIndex >= journeyScenarios.length) {
+      appState.guardiansCount += 1;
+      const firstName = jStudentName.split(' ')[0];
+      if (!appState.names.includes(firstName)) {
+        appState.names.unshift(firstName);
+      }
+      saveState();
+      playTone(780, 'triangle', 0.25);
+
+      body.innerHTML = `
+        <div class="certificate-box">
+          <h4>المملكة العربية السعودية • وزارة التعليم<br>الثانوية الخامسة</h4>
+          <div style="font-size:2.4rem; margin:6px 0;">🏅</div>
+          <p style="font-weight:800; color:var(--green-dark);">وسام حارسة النزاهة</p>
+          <div class="cert-name">${jStudentName}</div>
+          <p>تقديراً لاجتيازها رحلة حارسة النزاهة والتزامها بقيم الأمانة والصدق والمسؤولية خلال أسبوع النزاهة.</p>
+          <div style="margin-top:10px; font-size:0.74rem; color:var(--gold-dark); font-weight:700;">
+            قائدة المدرسة: غادة العضيدي &nbsp;|&nbsp; القائدة الكشفية: منال الزهراني
+          </div>
+        </div>
+        <button class="primary-btn" onclick="closeModal('journeyModal')">تمت الإضافة لقائمة الحارسات ✓</button>
+      `;
+      return;
+    }
+
+    const item = journeyScenarios[jIndex];
+    body.innerHTML = `
+      <span class="step-badge">${item.step} (${jIndex + 1} من ${journeyScenarios.length})</span>
+      <div class="scenario-card">${item.question}</div>
+      <div>
+        ${item.options.map(opt => `
+          <button class="choice-btn" onclick="handleJourneyAnswer(this, ${opt.correct})">${opt.text}</button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function handleJourneyAnswer(btn, isCorrect) {
+    if (isCorrect) {
+      btn.classList.add('correct');
+      playTone(660, 'sine', 0.16);
+      setTimeout(() => {
+        jIndex++;
+        renderJourneyStep();
+      }, 650);
+    } else {
+      btn.classList.add('wrong');
+      playTone(240, 'sawtooth', 0.18);
+      showToast('فكّري مرة أخرى في الخيار الأكثر نزاهة وأمانة');
+    }
+  }
+
+  // ================= 2. مسابقة نزاهة الوزارية =================
+  const quizQuestions = [
+    {
+      q: "متى يحتفي العالم باليوم العالمي لمكافحة الفساد (النزاهة) سنوياً؟",
+      options: ["9 ديسمبر", "23 سبتمبر", "5 أكتوبر"],
+      answer: 0
+    },
+    {
+      q: "ما اسم الهيئة الوطنية المسؤولة عن حماية النزاهة ومكافحة الفساد في المملكة؟",
+      options: ["هيئة الرقابة ومكافحة الفساد (نزاهة)", "هيئة المواصفات والمقاييس", "هيئة الترفيه"],
+      answer: 0
+    },
+    {
+      q: "أيٌّ مما يلي يُعد من الركائز الأساسية لتعزيز النزاهة في البيئة المدرسية؟",
+      options: ["الشفافية والأمانة العلمية", "التهاون في الحضور والانضباط", "نقل أبحاث الآخرين دون توثيق"],
+      answer: 0
+    },
+    {
+      q: "ما الأثر الإيجابي لتطبيق قيم النزاهة في المجتمع؟",
+      options: ["تحقيق العدالة والتنمية المستدامة", "زيادة الهدر المالي", "ضعف الثقة بين أفراد المجتمع"],
+      answer: 0
+    }
+  ];
+
+  let qIndex = 0;
+  let qScore = 0;
+
+  function openQuizModal() {
+    qIndex = 0;
+    qScore = 0;
+    renderQuizQuestion();
+    openModal('quizModal');
+  }
+
+  function renderQuizQuestion() {
+    const body = document.getElementById('quizBody');
+    if (qIndex >= quizQuestions.length) {
+      appState.entriesCount += 1;
+      saveState();
+      playTone(740, 'triangle', 0.25);
+
+      body.innerHTML = `
+        <div style="text-align:center; padding:10px 0;">
+          <div style="font-size:3rem;">🏆</div>
+          <h4 style="font-size:1.2rem; color:var(--green-dark); margin:8px 0;">أحسنتِ المشاركة في مسابقة نزاهة!</h4>
+          <p style="font-size:0.95rem; font-weight:700; margin-bottom:12px;">نتيجتكِ: ${qScore} من ${quizQuestions.length}</p>
+          <div class="scenario-card">
+            تم تسجيل مشاركتكِ ضمن إحصائيات الثانوية الخامسة في مسابقة نزاهة الوزارية.
+          </div>
+          <button class="primary-btn" onclick="closeModal('quizModal')">العودة للصفحة الرئيسية</button>
+        </div>
+      `;
+      return;
+    }
+
+    const current = quizQuestions[qIndex];
+    body.innerHTML = `
+      <span class="step-badge">السؤال ${qIndex + 1} من ${quizQuestions.length}</span>
+      <div class="scenario-card">${current.q}</div>
+      ${current.options.map((opt, idx) => `
+        <button class="choice-btn" onclick="submitQuizOption(this, ${idx === current.answer})">${opt}</button>
+      `).join('')}
+    `;
+  }
+
+  function submitQuizOption(btn, isCorrect) {
+    const allBtns = btn.parentElement.querySelectorAll('.choice-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      qScore++;
+      playTone(680, 'sine', 0.16);
+    } else {
+      btn.classList.add('wrong');
+      playTone(250, 'sawtooth', 0.18);
+    }
+
+    setTimeout(() => {
+      qIndex++;
+      renderQuizQuestion();
+    }, 750);
+  }
+
+  // ================= 3. أسرة نزيهة وميثاق الأسرة =================
+  function openFamilyModal() {
+    const body = document.getElementById('familyBody');
+    body.innerHTML = `
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
+        الأسرة هي المدرسة الأولى لغرس الأمانة والقدوة الحسنة. وقّعوا ميثاق <strong>أسرة نزيهة</strong> لتعزيز الشراكة بين البيت والمدرسة:
+      </p>
+      <div class="form-group">
+        <label>اسم ولي الأمر / الأسرة</label>
+        <input type="text" id="familyNameInput" class="text-input" placeholder="مثال: أسرة أ. عبدالله الغامدي" />
+      </div>
+      <label class="pledge-item">
+        <input type="checkbox" checked />
+        <span>نتعهد بغرس قيمة الصدق والأمانة في أبنائنا وبناتنا قولاً وعملاً.</span>
+      </label>
+      <label class="pledge-item">
+        <input type="checkbox" checked />
+        <span>ندعم الاجتهاد الذاتي ونرفض الغش أو الاتكالية في الواجبات والاختبارات.</span>
+      </label>
+      <label class="pledge-item">
+        <input type="checkbox" checked />
+        <span>نحافظ على الممتلكات العامة ونكون قدوة صالحة في احترام الأنظمة.</span>
+      </label>
+      <button class="gold-btn" onclick="signFamilyCharter()">اعتماد ميثاق الأسرة ✍️</button>
+    `;
+    openModal('familyModal');
+  }
+
+  function signFamilyCharter() {
+    const famName = document.getElementById('familyNameInput').value.trim();
+    if (!famName) {
+      showToast('يرجى إدخال اسم ولي الأمر أو الأسرة');
+      return;
+    }
+    appState.entriesCount += 1;
+    appState.wallPosts.unshift({
+      name: famName,
+      role: "ميثاق أسرة نزيهة",
+      msg: "نُعلن انضمامنا لميثاق أسرة نزيهة بالثانوية الخامسة، معاً نبني جيلاً أميناً."
+    });
+    saveState();
+    playTone(720, 'triangle', 0.22);
+
+    document.getElementById('familyBody').innerHTML = `
+      <div class="certificate-box">
+        <h4>ميثاق أسرة نزيهة</h4>
+        <div style="font-size:2.2rem; margin:6px 0;">🏡✨</div>
+        <div class="cert-name">${famName}</div>
+        <p>تم اعتماد توقيعكم في سجل الأسر الداعمة لمبادرة نزاهة بالثانوية الخامسة.</p>
+      </div>
+      <button class="primary-btn" onclick="closeModal('familyModal')">إغلاق</button>
+    `;
+  }
+
+  // ================= 4. حائط المشاركات =================
+  function openWallModal() {
+    renderWallPosts();
+    openModal('wallModal');
+  }
+
+  function renderWallPosts() {
+    const container = document.getElementById('wallListContainer');
+    container.innerHTML = appState.wallPosts.map(post => `
+      <div class="wall-card">
+        <div class="wall-card-top">
+          <span class="wall-author">${post.name}</span>
+          <span class="wall-role">${post.role}</span>
+        </div>
+        <div class="wall-msg">${post.msg}</div>
+      </div>
+    `).join('');
+  }
+
+  function submitWallPost() {
+    const name = document.getElementById('wallNameInput').value.trim();
+    const role = document.getElementById('wallRoleInput').value;
+    const msg = document.getElementById('wallMsgInput').value.trim();
+
+    if (!name || !msg) {
+      showToast('يرجى كتابة الاسم والمشاركة أولاً');
+      return;
+    }
+
+    appState.wallPosts.unshift({ name, role, msg });
+    appState.entriesCount += 1;
+    saveState();
+    playTone(640, 'sine', 0.18);
+
+    document.getElementById('wallNameInput').value = '';
+    document.getElementById('wallMsgInput').value = '';
+    renderWallPosts();
+    showToast('تمت إضافة مشاركتكِ بنجاح!');
+  }
+
+  // ================= 5. مشاركة الرابط =================
+  function shareInitiative() {
+    playTone(580, 'sine', 0.14);
+    const shareText = 'شاركي في رحلة حارسة النزاهة ومسابقة نزاهة الوزارية بالثانوية الخامسة 🌿🇸🇦\n' + window.location.href;
+
+    if (navigator.share) {
+      navigator.share({
+        title: 'مبادرة نزاهة - الثانوية الخامسة',
+        text: 'شاركي في رحلة حارسة النزاهة ومسابقة نزاهة الوزارية بالثانوية الخامسة 🌿🇸🇦',
+        url: window.location.href
+      }).catch(() => {});
+    } else {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رابط المبادرة لمشاركته!');
+      } catch (err) {
+        showToast('انسخي رابط الصفحة لمشاركته مع الطالبات');
+      }
+      document.body.removeChild(tempInput);
+    }
+  }
+</script>
+</body>
+</html>
